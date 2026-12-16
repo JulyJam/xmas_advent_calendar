@@ -23,7 +23,7 @@ export function App() {
   const [openDoor, setOpenDoor] = useState<number | null>(null);
   const [themeOpen, setThemeOpen] = useState(false);
   const [now, setNow] = useState(() => new Date());
-  const previewAll = useMemo(() => previewFromUrl(location.search), []);
+  const previewAll = useMemo(() => import.meta.env.VITE_PREVIEW_ALL === '1' || previewFromUrl(location.search), []);
 
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 60_000);
