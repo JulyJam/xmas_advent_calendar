@@ -1,0 +1,140 @@
+import type { ThemePack } from './types';
+import { quadrantCrops } from './crops';
+import cover from './art/cozy-cats/cover.webp';
+import scene1 from './art/cozy-cats/scene-1.webp';
+import scene2 from './art/cozy-cats/scene-2.webp';
+import scene3 from './art/cozy-cats/scene-3.webp';
+
+const scenes = [
+  { src: scene1, label: { en: 'Snowy Window Nap', pt: 'Soneca na Janela Nevada' } },
+  { src: scene2, label: { en: 'Cottage Tea Party', pt: 'Chá no Chalé' } },
+  { src: scene3, label: { en: 'Fireplace Snuggles', pt: 'Aconchego na Lareira' } },
+];
+
+export const cozyCats: ThemePack = {
+  id: 'cozy-cats',
+  ready: true,
+  name: { en: 'Cozy Cats', pt: 'Gatinhos Aconchegantes' },
+  tagline: {
+    en: 'Quiet comfort, companionship and the warmth of a well-loved cottage.',
+    pt: 'Conforto tranquilo, companhia e o calor de um chalé querido.',
+  },
+  palette: ['#BF7847', '#8E4143', '#A39A6B', '#D5BC8D', '#B1B9C5'],
+  cover,
+  scenes,
+  pieces: quadrantCrops(scenes),
+  words: {
+    en: {
+      kids: [
+        { word: 'CAT', clue: 'A furry friend who purrs' },
+        { word: 'TEA', clue: 'A warm drink in a cup' },
+        { word: 'YARN', clue: 'Kittens love to play with it' },
+        { word: 'CAKE', clue: 'A sweet treat for a party' },
+        { word: 'SNOW', clue: 'White and cold, it falls in winter' },
+        { word: 'SCARF', clue: 'It keeps your neck warm' },
+        { word: 'NAP', clue: 'A little sleep' },
+        { word: 'STAR', clue: 'It shines on top of the tree' },
+        { word: 'BOW', clue: 'A ribbon tied on a present' },
+        { word: 'SOCK', clue: 'You wear it on your foot' },
+        { word: 'MILK', clue: "A kitten's favorite drink" },
+        { word: 'PAW', clue: "A cat's little foot" },
+      ],
+      adults: [
+        { word: 'KITTEN', clue: 'A very young cat' },
+        { word: 'WHISKERS', clue: "A cat's long face hairs" },
+        { word: 'LANTERN', clue: 'A candle holder you can carry' },
+        { word: 'CUPCAKE', clue: 'A small cake baked in a paper cup' },
+        { word: 'STOCKING', clue: 'Hung by the fireplace on Christmas Eve' },
+        { word: 'FIREPLACE', clue: 'Where the logs glow' },
+        { word: 'PATCHWORK', clue: 'A quilt made from many small pieces' },
+        { word: 'TEACUP', clue: 'It holds a warm drink' },
+        { word: 'CANDLE', clue: 'Wax and a flickering flame' },
+        { word: 'SLIPPER', clue: 'A soft shoe for indoors' },
+        { word: 'WREATH', clue: 'A ring of greenery on the door' },
+        { word: 'PURRING', clue: 'The happy sound of a cat' },
+        { word: 'MITTENS', clue: 'Gloves without separate fingers' },
+        { word: 'SNOWFALL', clue: 'Flakes drifting past the window' },
+      ],
+    },
+    pt: {
+      kids: [
+        { word: 'GATO', clue: 'Um amigo peludo que ronrona' },
+        { word: 'CHÁ', clue: 'Bebida quentinha na xícara' },
+        { word: 'NOVELO', clue: 'Bola de lã que o gatinho adora' },
+        { word: 'BOLO', clue: 'Um doce para a festa' },
+        { word: 'NEVE', clue: 'Branca e fria, cai no inverno' },
+        { word: 'MEIA', clue: 'Você usa no pé' },
+        { word: 'SONECA', clue: 'Uma dormidinha' },
+        { word: 'LAÇO', clue: 'Fita amarrada no presente' },
+        { word: 'LEITE', clue: 'Bebida preferida do gatinho' },
+        { word: 'PATA', clue: 'O pezinho do gato' },
+        { word: 'MIAU', clue: 'O som que o gato faz' },
+        { word: 'LUA', clue: 'Brilha no céu à noite' },
+      ],
+      adults: [
+        { word: 'GATINHO', clue: 'Um gato bem novinho' },
+        { word: 'BIGODES', clue: 'Os pelos compridos no rosto do gato' },
+        { word: 'LANTERNA', clue: 'Leva uma vela e ilumina o caminho' },
+        { word: 'LAREIRA', clue: 'Onde a lenha brilha e aquece' },
+        { word: 'XÍCARA', clue: 'Segura o chá quentinho' },
+        { word: 'CHINELO', clue: 'Calçado macio para usar em casa' },
+        { word: 'GUIRLANDA', clue: 'Enfeite redondo pendurado na porta' },
+        { word: 'RONRONAR', clue: 'O som feliz de um gato' },
+        { word: 'BISCOITO', clue: 'Docinho crocante para o chá' },
+        { word: 'CACHECOL', clue: 'Aquece o pescoço no frio' },
+        { word: 'COBERTOR', clue: 'Deixa a soneca mais quentinha' },
+        { word: 'NEVASCA', clue: 'Muita neve caindo de uma vez' },
+        { word: 'ESTRELA', clue: 'Brilha no topo da árvore' },
+        { word: 'VELINHA', clue: 'Cera e uma chama que dança' },
+      ],
+    },
+  },
+  quiz: {
+    en: {
+      kids: [
+        { q: 'What sound does a cat make?', options: ['Meow', 'Moo', 'Quack'] },
+        { q: 'What falls from the sky on a snowy day?', options: ['Snow', 'Leaves', 'Sand'] },
+        { q: 'What do kittens love to play with?', options: ['A ball of yarn', 'A spoon', 'A book'] },
+        { q: 'What goes on top of the Christmas tree?', options: ['A star', 'A sock', 'A cup'] },
+        { q: 'How many legs does a cat have?', options: ['Four', 'Two', 'Six'] },
+        { q: 'Where do we hang Christmas stockings?', options: ['By the fireplace', 'In the bathtub', 'On the roof'] },
+        { q: 'What drink goes in a teacup?', options: ['Tea', 'Soup', 'Paint'] },
+        { q: 'What keeps a cat warm in winter?', options: ['Its fur', 'Sunglasses', 'An umbrella'] },
+      ],
+      adults: [
+        { q: 'Calico cats are almost always...', options: ['Female', 'Male', 'Kittens', 'Long-haired'] },
+        { q: 'Earl Grey tea gets its flavor from...', options: ['Bergamot', 'Lavender', 'Vanilla', 'Mint'] },
+        { q: 'How many sides does a snowflake usually have?', options: ['Six', 'Five', 'Eight', 'Four'] },
+        { q: '"Hygge", the word for cozy contentment, comes from which language?', options: ['Danish', 'Dutch', 'German', 'Swedish'] },
+        { q: 'Cinnamon comes from which part of a tree?', options: ['The bark', 'The leaves', 'The roots', 'The seeds'] },
+        { q: 'Which country made the decorated Christmas tree popular?', options: ['Germany', 'France', 'Italy', 'Spain'] },
+        { q: 'About how many hours a day does an adult cat sleep?', options: ['12 to 16', '4 to 6', 'About 8', '20 to 24'] },
+        { q: 'A black cat with a white chest and paws is often called a...', options: ['Tuxedo cat', 'Tabby cat', 'Siamese cat', 'Persian cat'] },
+        { q: 'In the Southern Hemisphere, Christmas falls in which season?', options: ['Summer', 'Winter', 'Spring', 'Autumn'] },
+      ],
+    },
+    pt: {
+      kids: [
+        { q: 'Que som o gato faz?', options: ['Miau', 'Muu', 'Quac'] },
+        { q: 'O que cai do céu num dia de neve?', options: ['Neve', 'Folhas', 'Areia'] },
+        { q: 'Com o que os gatinhos adoram brincar?', options: ['Um novelo de lã', 'Uma colher', 'Um livro'] },
+        { q: 'O que vai no topo da árvore de Natal?', options: ['Uma estrela', 'Uma meia', 'Uma xícara'] },
+        { q: 'Quantas patas tem um gato?', options: ['Quatro', 'Duas', 'Seis'] },
+        { q: 'Onde penduramos as meias de Natal?', options: ['Perto da lareira', 'Na banheira', 'No telhado'] },
+        { q: 'Que bebida vai na xícara de chá?', options: ['Chá', 'Sopa', 'Tinta'] },
+        { q: 'O que mantém o gato quentinho no inverno?', options: ['O pelo dele', 'Óculos de sol', 'Um guarda-chuva'] },
+      ],
+      adults: [
+        { q: 'Gatos de três cores (cálicos) são quase sempre...', options: ['Fêmeas', 'Machos', 'Filhotes', 'De pelo longo'] },
+        { q: 'O chá Earl Grey é aromatizado com...', options: ['Bergamota', 'Lavanda', 'Baunilha', 'Hortelã'] },
+        { q: 'Quantas pontas um floco de neve costuma ter?', options: ['Seis', 'Cinco', 'Oito', 'Quatro'] },
+        { q: 'A palavra "hygge", que fala de aconchego, vem de qual língua?', options: ['Dinamarquês', 'Holandês', 'Alemão', 'Sueco'] },
+        { q: 'A canela vem de qual parte da árvore?', options: ['Da casca', 'Das folhas', 'Das raízes', 'Das sementes'] },
+        { q: 'Qual país popularizou a árvore de Natal enfeitada?', options: ['Alemanha', 'França', 'Itália', 'Espanha'] },
+        { q: 'Quantas horas por dia, mais ou menos, um gato adulto dorme?', options: ['12 a 16', '4 a 6', 'Umas 8', '20 a 24'] },
+        { q: 'Um gato preto com peito e patas brancas costuma ser chamado de...', options: ['Frajola', 'Rajado', 'Siamês', 'Persa'] },
+        { q: 'No Brasil, o Natal acontece em qual estação?', options: ['Verão', 'Inverno', 'Primavera', 'Outono'] },
+      ],
+    },
+  },
+};
