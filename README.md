@@ -39,8 +39,6 @@ The whole calendar looks like a vintage picture book: hand-painted gouache scene
 
 ## 🚀 Getting started
 
-> These commands will work once the first version of the app lands.
-
 You need [Node.js](https://nodejs.org/) 20 or newer.
 
 ```bash
@@ -60,6 +58,12 @@ To make a production build in `dist/`:
 npm run build
 ```
 
+To run the tests:
+
+```bash
+npm test
+```
+
 ## 🧩 How it fits together
 
 Each game engine knows nothing about themes, languages or versions. It only asks for what it needs ("8 pictures", "6 words of 4 to 8 letters") from the **content pack** it is given, and a seeded random picker chooses them. The seed changes only when the player picks a new theme.
@@ -72,11 +76,21 @@ A content pack holds:
 - quiz questions and answers, per language and per version
 - an ornament style and pattern
 
-Each game engine exports its `slots` and a `mount(element, pack, seed, onFinish)` function, so new games and new themes plug in independently. A new theme is one new folder: a pack file plus its art.
+Each game engine is a Preact component that receives the pack, the seed, the language and version, and an `onFinish(stars)` callback, so new games and new themes plug in independently. A new theme is one pack file plus its art folder.
+
+| Where | What |
+| --- | --- |
+| `src/doors.ts` | Which game sits behind each of the 25 doors, and at which level |
+| `src/games/` | The game engines (Memory, Word search, Unscramble, Snowman, Quiz so far) |
+| `src/themes/` | Theme packs and their art (`src/themes/art/<theme>/`) |
+| `src/i18n.ts` | English and Portuguese interface text |
+| `src/lib/` | Seeded randomness, daily unlock rules and browser saving |
+| `scripts/extract_art.py` | Cuts the style guide's scene strips into single WebP scenes |
+| `tests/` | Unit tests for the unlock rules, puzzles, scoring and theme content (`npm test`) |
 
 ## 🗓️ Roadmap
 
-- [ ] **Calendar shell** (by Dec 18): door grid, unlock logic, saving, start screen, English and Portuguese, one theme, first 4 engines
+- [x] **Calendar shell** (by Dec 18): door grid, unlock logic, saving, start screen, English and Portuguese, one theme, first 4 engines
 - [ ] **All 25 doors** (by Dec 20): the remaining 8 engines, Kids and Adults tuning, stars and stickers
 - [ ] **All four themes** (by Dec 22): art, word lists and quizzes in both languages and versions
 - [ ] **Polish and launch** (by Dec 23): sounds, animations, phone layout, reduced motion, the Christmas Day gift door, deploy
